@@ -11,8 +11,6 @@ class CreateQueryHistoryTable extends Migration
         $this->forge->addField([
             'id' => [
                 'type'           => 'INT',
-                'constraint'     => 11,
-                'unsigned'       => true,
                 'auto_increment' => true,
             ],
             'sql_query' => [
@@ -21,17 +19,16 @@ class CreateQueryHistoryTable extends Migration
             ],
             'row_count' => [
                 'type'       => 'INT',
-                'constraint' => 11,
                 'default'    => 0,
             ],
             'execution_time' => [
                 'type'       => 'DECIMAL',
                 'constraint' => '8,4',
-                'default'    => '0.0000',
+                'default'    => 0.0000,
             ],
             'status' => [
-                'type'       => 'ENUM',
-                'constraint' => ['success', 'error'],
+                'type'       => 'VARCHAR',
+                'constraint' => 20,
                 'default'    => 'success',
             ],
             'error_message' => [
@@ -39,13 +36,20 @@ class CreateQueryHistoryTable extends Migration
                 'null' => true,
             ],
             'created_at' => [
-                'type' => 'DATETIME',
+                'type' => 'TIMESTAMP',
                 'null' => false,
             ],
         ]);
 
         $this->forge->addKey('id', true);
         $this->forge->createTable('query_history');
+
+        // PostgreSQL CHECK constraint (acts like ENUM)
+        $this->db->query("
+            ALTER TABLE query_history
+            ADD CONSTRAINT chk_query_history_status
+            CHECK (status IN ('success', 'error'))
+        ");
     }
 
     public function down(): void
