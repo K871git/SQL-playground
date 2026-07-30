@@ -6,6 +6,10 @@ class Home extends BaseController
 {
     public function index(): string
     {
-        return view('welcome_message');
+        $data = [
+            'pageTitle' => 'SQL-WAY',
+        ];
+
+        return view('home', $data);
     }
 }

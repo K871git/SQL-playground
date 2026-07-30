@@ -1,0 +1,389 @@
+/* =====================================================
+   1. CSS VARIABLES (Light mode defaults)
+   ===================================================== */
+:root {
+    --primary:          #4f46e5;
+    --primary-hover:    #4338ca;
+    --primary-subtle:   #eef2ff;
+    --primary-text:     #4338ca;
+
+    --bg:               #f1f5f9;
+    --surface:          #ffffff;
+    --surface-hover:    #f8fafc;
+
+    --border:           #e2e8f0;
+
+    --text:             #0f172a;
+    --text-muted:       #64748b;
+
+    --shadow-sm:        0 1px 3px rgba(0, 0, 0, 0.07);
+    --shadow-md:        0 4px 16px rgba(0, 0, 0, 0.08);
+
+    --radius:           0.75rem;
+    --radius-sm:        0.5rem;
+
+    --navbar-bg:        #ffffff;
+    --navbar-border:    #e2e8f0;
+    --navbar-height:    62px;
+
+    --success-subtle:   #f0fdf4;
+    --success-text:     #16a34a;
+    --danger-subtle:    #fef2f2;
+    --danger-text:      #dc2626;
+}
+
+/* =====================================================
+   2. DARK MODE OVERRIDES
+   ===================================================== */
+[data-bs-theme="dark"] {
+    --primary-subtle:   #312e81;
+    --primary-text:     #a5b4fc;
+
+    --bg:               #0f172a;
+    --surface:          #1e293b;
+    --surface-hover:    #263448;
+
+    --border:           #334155;
+
+    --text:             #f1f5f9;
+    --text-muted:       #94a3b8;
+
+    --shadow-sm:        0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md:        0 4px 16px rgba(0, 0, 0, 0.35);
+
+    --navbar-bg:        #1e293b;
+    --navbar-border:    #334155;
+
+    --success-subtle:   #052e16;
+    --success-text:     #4ade80;
+    --danger-subtle:    #2d0a0a;
+    --danger-text:      #f87171;
+}
+
+/* =====================================================
+   3. BASE / RESET
+   ===================================================== */
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.925rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* =====================================================
+   4. NAVBAR
+   ===================================================== */
+.app-navbar {
+    background-color: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-border);
+    height: var(--navbar-height);
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    background-color: var(--primary);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.brand-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.nav-link-item {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+    color: var(--primary);
+    background-color: var(--primary-subtle);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.3rem 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--surface-hover);
+    color: var(--text);
+    border-color: var(--primary);
+}
+
+/* =====================================================
+   5. MAIN CONTENT AREA
+   ===================================================== */
+.main-content {
+    min-height: calc(100vh - var(--navbar-height) - 50px);
+}
+
+/* =====================================================
+   6. PAGE HEADER
+   ===================================================== */
+.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+}
+
+.page-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+    font-size: 0.875rem;
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   7. CARDS
+   ===================================================== */
+.app-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+}
+
+.app-card-header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.app-card-footer {
+    background-color: var(--surface-hover);
+    border-top: 1px solid var(--border);
+    padding: 0.65rem 1rem;
+    transition: background-color 0.2s ease;
+}
+
+/* =====================================================
+   8. CODEMIRROR INTEGRATION
+   ===================================================== */
+.CodeMirror {
+    height: 220px;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    border: none;
+    border-radius: 0;
+}
+
+/* Light mode — use default CodeMirror theme, tint bg to match our surface */
+.CodeMirror.cm-s-default {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.CodeMirror-gutters {
+    background-color: var(--surface-hover);
+    border-right: 1px solid var(--border);
+}
+
+.CodeMirror-linenumber {
+    color: var(--text-muted);
+}
+
+/* Dracula theme (dark mode) — the theme handles its own palette */
+.CodeMirror.cm-s-dracula {
+    background-color: #282a36;
+}
+
+.CodeMirror-scroll {
+    min-height: 220px;
+}
+
+.CodeMirror-cursor {
+    border-left-color: var(--primary);
+}
+
+/* =====================================================
+   9. RESULTS AREA
+   ===================================================== */
+.results-body {
+    min-height: 140px;
+}
+
+.empty-state-icon {
+    font-size: 2.5rem;
+    opacity: 0.35;
+}
+
+.stat-item {
+    font-size: 0.8rem;
+}
+
+.results-table-wrap {
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+.results-table {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+}
+
+.results-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--surface-hover);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    white-space: nowrap;
+}
+
+.results-table tbody tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.results-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.results-table tbody tr:hover {
+    background-color: var(--surface-hover);
+}
+
+.results-table tbody td {
+    padding: 0.45rem 0.75rem;
+    vertical-align: middle;
+    color: var(--text);
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.truncated-cell {
+    cursor: help;
+}
+
+.null-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-family: monospace;
+    background-color: var(--border);
+    color: var(--text-muted);
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.2rem;
+    font-style: italic;
+}
+
+/* =====================================================
+   10. HISTORY TABLE
+   ===================================================== */
+.history-table {
+    font-size: 0.82rem;
+}
+
+.history-table thead th {
+    background-color: var(--surface-hover);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    white-space: nowrap;
+}
+
+.history-table tbody tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.history-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+    background-color: var(--surface-hover);
+}
+
+.history-table tbody td {
+    padding: 0.55rem 0.75rem;
+    vertical-align: top;
+    color: var(--text);
+}
+
+.history-query {
+    font-size: 0.8rem;
+    color: var(--primary-text);
+    background: none;
+    padding: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    display: block;
+    max-height: 3.5em;
+    overflow: hidden;
+}
+
+/* =====================================================
+   11. FOOTER
+   ===================================================== */
+.app-footer {
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    background-color: var(--surface);
+    transition: background-color 0.2s ease;
+}
+
+/* =====================================================
+   12. UTILITIES
+   ===================================================== */
+.bg-primary-subtle  { background-color: var(--primary-subtle) !important; }
+.bg-success-subtle  { background-color: var(--success-subtle) !important; }
+.bg-danger-subtle   { background-color: var(--danger-subtle)  !important; }
+.text-primary       { color: var(--primary-text)  !important; }
+.text-success       { color: var(--success-text)  !important; }
+.text-danger        { color: var(--danger-text)   !important; }
+
+.btn {
+    transition: all 0.18s ease;
+}
+
+kbd {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+    background-color: rgba(0, 0, 0, 0.12);
+    color: inherit;
+    border: none;
+}
+
+[data-bs-theme="dark"] kbd {
+    background-color: rgba(255, 255, 255, 0.15);
+}
